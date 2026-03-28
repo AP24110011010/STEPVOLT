@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StepVolt – Power in Every Step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050d1a;
+  --bg2: #081422;
+  --teal: #00d4aa;
+  --electric: #39ff6e;
+  --blue: #0ea5e9;
+  --white: #f0f8ff;
+  --muted: #7a9ab0;
+  --card: #0c1e30;
+  --border: rgba(0,212,170,0.15);
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 4rem;
+  background: rgba(5,13,26,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.nav-logo { font-family: var(--font-head); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--white); }
+.nav-logo span { color: var(--electric); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--teal); }
+.nav-cta { background: var(--teal); color: var(--bg); font-family: var(--font-head); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.6rem 1.4rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+.nav-cta:hover { background: var(--electric); transform: translateY(-1px); }
+
+/* HERO */
+#hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 8rem 4rem 4rem; }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,212,170,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,170,0.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); }
+.hero-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(0,212,170,0.12) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); animation: pulse-glow 4s ease-in-out infinite; }
+@keyframes pulse-glow { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.6;} 50%{transform:translate(-50%,-50%) scale(1.1);opacity:1;} }
+.hero-content { position: relative; z-index: 2; max-width: 900px; text-align: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0,212,170,0.1); border: 1px solid var(--border); border-radius: 100px; padding: 0.4rem 1.2rem; font-size: 0.8rem; font-weight: 500; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem; animation: fadeUp 0.8s ease both; }
+.badge-dot { width: 6px; height: 6px; background: var(--electric); border-radius: 50%; animation: blink 1.5s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.hero-title { font-family: var(--font-head); font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 1.5rem; animation: fadeUp 0.8s 0.1s ease both; }
+.hero-title .line2 { color: var(--teal); }
+.hero-title .line3 { color: var(--electric); }
+.hero-desc { font-size: 1.15rem; color: var(--muted); max-width: 560px; margin: 0 auto 2.5rem; font-weight: 300; animation: fadeUp 0.8s 0.2s ease both; }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+.btn-primary { background: var(--teal); color: var(--bg); font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; padding: 0.9rem 2.2rem; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.25s; letter-spacing: 0.03em; }
+.btn-primary:hover { background: var(--electric); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(57,255,110,0.3); }
+.btn-secondary { background: transparent; color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: 0.9rem; padding: 0.9rem 2.2rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.25s; }
+.btn-secondary:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+.hero-stats { display: flex; gap: 3rem; justify-content: center; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); animation: fadeUp 0.8s 0.4s ease both; }
+.stat-item { text-align: center; }
+.stat-val { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--electric); display: block; }
+.stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.footstep-trail { position: absolute; bottom: 10%; left: 0; right: 0; display: flex; justify-content: center; gap: 3rem; opacity: 0.15; pointer-events: none; }
+.footstep { font-size: 2rem; animation: stepWalk 2s ease-in-out infinite; }
+.footstep:nth-child(2){animation-delay:0.3s;} .footstep:nth-child(3){animation-delay:0.6s;} .footstep:nth-child(4){animation-delay:0.9s;}
+@keyframes stepWalk { 0%,100%{opacity:0.1;transform:translateY(0);} 50%{opacity:0.4;transform:translateY(-8px);} }
+
+/* SECTIONS */
+section { padding: 6rem 4rem; }
+.section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+.section-label::before { content:''; display:block; width:24px; height:2px; background:var(--teal); }
+.section-title { font-family: var(--font-head); font-size: clamp(2rem,4vw,3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1.5rem; }
+.section-title em { font-style: normal; color: var(--teal); }
+.section-sub { color: var(--muted); font-size: 1.05rem; font-weight: 300; max-width: 560px; margin-bottom: 3.5rem; }
+.container { max-width: 1200px; margin: 0 auto; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+/* PROBLEM */
+#problem { background: var(--bg2); }
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.problem-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s; }
+.problem-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--teal),var(--electric)); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+.problem-card:hover { transform: translateY(-4px); border-color: rgba(0,212,170,0.3); }
+.problem-card:hover::before { transform: scaleX(1); }
+.problem-icon { font-size: 2rem; margin-bottom: 1rem; }
+.problem-card h3 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.problem-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+.problem-big { grid-column: 1 / -1; background: linear-gradient(135deg,rgba(0,212,170,0.08),rgba(57,255,110,0.05)); border-color: rgba(0,212,170,0.3); display: flex; align-items: center; gap: 2rem; padding: 2.5rem; }
+.problem-big-stat { font-family: var(--font-head); font-size: 4rem; font-weight: 800; color: var(--electric); white-space: nowrap; line-height: 1; }
+.problem-big-text h3 { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: 0.5rem; }
+.problem-big-text p { color: var(--muted); font-size: 0.95rem; }
+
+/* SOLUTION */
+#solution { background: var(--bg); }
+.solution-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.solution-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+.tile-diagram { width: 340px; height: 340px; position: relative; }
+.tile-center { position: absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:160px; height:160px; background:linear-gradient(135deg,var(--card),#0a2040); border:2px solid var(--teal); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:3rem; box-shadow:0 0 40px rgba(0,212,170,0.3),inset 0 0 20px rgba(0,212,170,0.05); animation:tile-pulse 3s ease-in-out infinite; z-index:2; }
+@keyframes tile-pulse { 0%,100%{box-shadow:0 0 40px rgba(0,212,170,0.3);} 50%{box-shadow:0 0 80px rgba(0,212,170,0.6),0 0 120px rgba(57,255,110,0.2);} }
+.orbit { position:absolute; top:50%; left:50%; border:1px dashed rgba(0,212,170,0.2); border-radius:50%; transform:translate(-50%,-50%); }
+.orbit-1 { width:240px; height:240px; animation:spin 12s linear infinite; }
+.orbit-2 { width:320px; height:320px; animation:spin 18s linear infinite reverse; }
+@keyframes spin { from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);} }
+.orbit-dot { position:absolute; width:36px; height:36px; background:var(--card); border:1px solid var(--teal); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+.orbit-1 .orbit-dot:nth-child(1){top:-18px;left:50%;transform:translateX(-50%);}
+.orbit-1 .orbit-dot:nth-child(2){bottom:-18px;left:50%;transform:translateX(-50%);}
+.orbit-2 .orbit-dot:nth-child(1){top:-18px;left:50%;transform:translateX(-50%);}
+.orbit-2 .orbit-dot:nth-child(2){right:-18px;top:50%;transform:translateY(-50%);}
+.solution-features { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+.feature-row { display:flex; align-items:flex-start; gap:1rem; padding:1rem; border-radius:8px; border:1px solid transparent; transition:all 0.25s; }
+.feature-row:hover { background:rgba(0,212,170,0.05); border-color:var(--border); }
+.feature-icon { width:40px; height:40px; flex-shrink:0; background:rgba(0,212,170,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+.feature-row h4 { font-family:var(--font-head); font-size:0.95rem; font-weight:700; margin-bottom:0.25rem; }
+.feature-row p { font-size:0.85rem; color:var(--muted); }
+
+/* HOW IT WORKS */
+#how { background: var(--bg2); }
+.steps-container { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+.steps-connector { position:absolute; top:60px; left:12.5%; right:12.5%; height:2px; background:linear-gradient(90deg,var(--teal),var(--electric)); z-index:0; }
+.step-item { position:relative; z-index:1; text-align:center; padding:0 1rem; }
+.step-circle { width:80px; height:80px; margin:0 auto 1.5rem; background:var(--card); border:2px solid var(--teal); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.8rem; position:relative; transition:all 0.3s; animation:step-float 3s ease-in-out infinite; }
+.step-item:nth-child(2) .step-circle{animation-delay:0.4s;} .step-item:nth-child(3) .step-circle{animation-delay:0.8s;} .step-item:nth-child(4) .step-circle{animation-delay:1.2s;}
+@keyframes step-float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);box-shadow:0 12px 30px rgba(0,212,170,0.25);} }
+.step-num { position:absolute; top:-8px; right:-8px; width:24px; height:24px; background:var(--electric); color:var(--bg); border-radius:50%; font-family:var(--font-head); font-size:0.75rem; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.step-item h3 { font-family:var(--font-head); font-size:1rem; font-weight:700; margin-bottom:0.5rem; }
+.step-item p { font-size:0.85rem; color:var(--muted); }
+
+/* PRODUCT */
+#product { background: var(--bg); }
+.product-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+.product-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; display:flex; gap:1.5rem; align-items:flex-start; transition:all 0.3s; }
+.product-card:hover { border-color:rgba(0,212,170,0.4); transform:translateY(-4px); }
+.product-icon-wrap { width:56px; height:56px; flex-shrink:0; background:linear-gradient(135deg,rgba(0,212,170,0.15),rgba(57,255,110,0.08)); border:1px solid rgba(0,212,170,0.3); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+.product-card h3 { font-family:var(--font-head); font-size:1.05rem; font-weight:700; margin-bottom:0.4rem; }
+.product-card p { color:var(--muted); font-size:0.88rem; line-height:1.65; }
+.product-tag { display:inline-block; background:rgba(57,255,110,0.1); color:var(--electric); font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:0.2rem 0.6rem; border-radius:4px; margin-top:0.6rem; }
+
+/* DASHBOARD */
+#dashboard { background: var(--bg2); }
+.dashboard-wrapper { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; }
+.dashboard-header { background:linear-gradient(135deg,#081a2e,#0a2540); padding:1.5rem 2rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+.dashboard-header h3 { font-family:var(--font-head); font-size:1rem; font-weight:700; display:flex; align-items:center; gap:0.6rem; }
+.live-dot { width:8px; height:8px; background:var(--electric); border-radius:50%; animation:blink 1s ease infinite; }
+.dash-time { font-size:0.8rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.dashboard-metrics { display:grid; grid-template-columns:repeat(4,1fr); padding:2rem; gap:1.5rem; }
+.metric-card { background:linear-gradient(135deg,var(--bg),#0a1e30); border:1px solid var(--border); border-radius:12px; padding:1.5rem; text-align:center; position:relative; overflow:hidden; transition:border-color 0.3s; }
+.metric-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; border-radius:0 0 12px 12px; }
+.metric-card.steps::after{background:var(--teal);} .metric-card.energy::after{background:var(--electric);} .metric-card.battery::after{background:#f59e0b;} .metric-card.devices::after{background:var(--blue);}
+.metric-icon { font-size:1.8rem; margin-bottom:0.75rem; }
+.metric-val { font-family:var(--font-head); font-size:2.2rem; font-weight:800; display:block; line-height:1; margin-bottom:0.3rem; transition:transform 0.2s; }
+.metric-card.steps .metric-val{color:var(--teal);} .metric-card.energy .metric-val{color:var(--electric);} .metric-card.battery .metric-val{color:#f59e0b;} .metric-card.devices .metric-val{color:var(--blue);}
+.metric-label { font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+.battery-bar { height:4px; background:rgba(255,255,255,0.1); border-radius:2px; margin-top:0.75rem; overflow:hidden; }
+.battery-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,#f59e0b,var(--electric)); transition:width 0.5s ease; }
+.dashboard-bottom { padding:0 2rem 2rem; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.chart-panel { background:linear-gradient(135deg,var(--bg),#0a1e30); border:1px solid var(--border); border-radius:12px; padding:1.5rem; }
+.chart-panel h4 { font-family:var(--font-head); font-size:0.85rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:1.5rem; }
+.bar-chart { display:flex; align-items:flex-end; gap:0.5rem; height:80px; }
+.bar { flex:1; background:linear-gradient(180deg,var(--teal),rgba(0,212,170,0.3)); border-radius:4px 4px 0 0; position:relative; transition:height 0.5s ease; min-height:4px; }
+.bar-label { position:absolute; bottom:-20px; left:50%; transform:translateX(-50%); font-size:0.65rem; color:var(--muted); }
+.mini-log { display:flex; flex-direction:column; gap:0.5rem; max-height:140px; overflow-y:auto; }
+.log-entry { display:flex; align-items:center; gap:0.75rem; font-size:0.8rem; color:var(--muted); padding:0.4rem 0.75rem; background:rgba(0,212,170,0.05); border-radius:6px; border-left:2px solid var(--teal); animation:slideIn 0.3s ease; }
+@keyframes slideIn { from{opacity:0;transform:translateX(-10px);} to{opacity:1;transform:translateX(0);} }
+.log-time { color:var(--electric); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.simulate-area { padding:0 2rem 2rem; display:flex; gap:1rem; align-items:center; }
+.simulate-btn { background:linear-gradient(135deg,var(--teal),var(--electric)); color:var(--bg); font-family:var(--font-head); font-weight:800; font-size:1rem; padding:1rem 2.5rem; border:none; border-radius:10px; cursor:pointer; display:flex; align-items:center; gap:0.6rem; transition:all 0.2s; letter-spacing:0.03em; }
+.simulate-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,212,170,0.4); }
+.simulate-btn:active { transform:scale(0.97); }
+.simulate-hint { font-size:0.82rem; color:var(--muted); }
+
+/* USE CASES */
+#usecases { background: var(--bg); }
+.cases-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.case-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; text-align:center; transition:all 0.3s; }
+.case-card:hover { transform:translateY(-6px); border-color:rgba(0,212,170,0.4); background:linear-gradient(135deg,var(--card),#0a2035); }
+.case-emoji { font-size:2.5rem; margin-bottom:1rem; }
+.case-card h3 { font-family:var(--font-head); font-size:1.05rem; font-weight:700; margin-bottom:0.5rem; }
+.case-card p { font-size:0.85rem; color:var(--muted); }
+.case-stat { margin-top:1rem; font-family:var(--font-head); font-size:1.2rem; font-weight:800; color:var(--electric); }
+
+/* BENEFITS */
+#benefits { background: var(--bg2); }
+.benefits-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.benefits-list { display:flex; flex-direction:column; gap:1.2rem; }
+.benefit-row { display:flex; align-items:center; gap:1.2rem; padding:1rem 1.2rem; background:var(--card); border:1px solid var(--border); border-radius:10px; transition:all 0.25s; }
+.benefit-row:hover { border-color:var(--teal); transform:translateX(6px); }
+.benefit-check { width:32px; height:32px; flex-shrink:0; background:rgba(57,255,110,0.1); border:1px solid rgba(57,255,110,0.3); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.9rem; }
+.benefit-row span { font-size:0.95rem; }
+.benefits-visual { position:relative; display:flex; align-items:center; justify-content:center; }
+.big-stat-circle { width:280px; height:280px; border-radius:50%; background:radial-gradient(circle,rgba(0,212,170,0.1) 0%,transparent 70%); border:2px solid rgba(0,212,170,0.2); display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; }
+.big-stat-circle .big-num { font-family:var(--font-head); font-size:3.5rem; font-weight:800; color:var(--electric); line-height:1; }
+.big-stat-circle .big-label { color:var(--muted); font-size:0.85rem; margin-top:0.5rem; }
+.ring { position:absolute; border-radius:50%; border:1px solid rgba(0,212,170,0.1); }
+.ring-1{width:340px;height:340px;animation:ring-expand 4s ease-in-out infinite;}
+.ring-2{width:400px;height:400px;animation:ring-expand 4s 1s ease-in-out infinite;}
+@keyframes ring-expand { 0%,100%{transform:scale(1);opacity:0.3;} 50%{transform:scale(1.05);opacity:0.6;} }
+
+/* TEAM */
+#team { background: var(--bg); }
+.team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+.team-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.8rem 1.4rem; text-align:center; transition:all 0.3s; }
+.team-card:hover { transform:translateY(-6px); border-color:rgba(0,212,170,0.4); }
+.team-avatar { width:70px; height:70px; margin:0 auto 1rem; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--electric)); display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-size:1.3rem; font-weight:800; color:var(--bg); position:relative; }
+.team-avatar::after { content:''; position:absolute; inset:-3px; border-radius:50%; border:2px solid transparent; background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,var(--teal),var(--electric)) border-box; }
+.team-card h4 { font-family:var(--font-head); font-size:1rem; font-weight:700; margin-bottom:0.3rem; }
+.team-role { font-size:0.75rem; color:var(--teal); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; }
+.team-id { font-size:0.7rem; color:var(--muted); margin-top:0.5rem; font-variant-numeric:tabular-nums; }
+
+/* BUSINESS MODEL */
+#business { background: var(--bg2); }
+.business-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+.biz-section h3 { font-family:var(--font-head); font-size:1rem; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:1.5rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
+.biz-items { display:flex; flex-direction:column; gap:0.8rem; }
+.biz-item { display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem; background:var(--card); border:1px solid var(--border); border-radius:10px; transition:all 0.25s; }
+.biz-item:hover { border-color:rgba(0,212,170,0.3); }
+.biz-item-icon { width:36px; height:36px; flex-shrink:0; background:rgba(0,212,170,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+.biz-item h4 { font-size:0.9rem; font-weight:600; margin-bottom:0.15rem; }
+.biz-item p { font-size:0.8rem; color:var(--muted); }
+.revenue-pill { display:inline-flex; align-items:center; background:rgba(57,255,110,0.1); border:1px solid rgba(57,255,110,0.2); color:var(--electric); font-size:0.7rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:100px; margin-top:0.25rem; letter-spacing:0.05em; }
+
+/* VISION */
+#vision { background: var(--bg); position:relative; overflow:hidden; }
+#vision::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 100%,rgba(0,212,170,0.08) 0%,transparent 60%); }
+.vision-content { position:relative; z-index:1; text-align:center; max-width:800px; margin:0 auto; }
+.vision-timeline { display:flex; gap:0; margin-top:3.5rem; position:relative; }
+.vision-timeline::before { content:''; position:absolute; top:30px; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--teal),var(--electric),transparent); }
+.vision-step { flex:1; text-align:center; padding:0 1rem; }
+.vision-dot { width:60px; height:60px; margin:0 auto 1.5rem; background:var(--card); border:2px solid var(--teal); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; position:relative; transition:all 0.3s; }
+.vision-step:hover .vision-dot { border-color:var(--electric); box-shadow:0 0 20px rgba(57,255,110,0.3); }
+.vision-year { font-family:var(--font-head); font-size:1.1rem; font-weight:800; color:var(--electric); margin-bottom:0.4rem; }
+.vision-step h4 { font-family:var(--font-head); font-size:0.9rem; font-weight:700; margin-bottom:0.3rem; }
+.vision-step p { font-size:0.8rem; color:var(--muted); }
+
+/* CONTACT */
+#contact { background: var(--bg2); }
+.contact-layout { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; }
+.contact-info-block h3 { font-family:var(--font-head); font-size:1.5rem; font-weight:800; margin-bottom:0.5rem; }
+.contact-info-block p { color:var(--muted); font-size:0.95rem; margin-bottom:1.5rem; }
+.contact-items { display:flex; flex-direction:column; gap:1rem; }
+.contact-item { display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem; background:var(--card); border:1px solid var(--border); border-radius:10px; }
+.contact-item-icon { width:40px; height:40px; flex-shrink:0; background:rgba(0,212,170,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+.contact-item-text span { font-size:0.9rem; color:var(--white); display:block; }
+.contact-item-text small { font-size:0.78rem; color:var(--muted); }
+.contact-form { display:flex; flex-direction:column; gap:1rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { display:flex; flex-direction:column; gap:0.4rem; }
+.form-group label { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+.form-group input,.form-group textarea,.form-group select { background:var(--card); border:1px solid var(--border); color:var(--white); font-family:var(--font-body); font-size:0.92rem; padding:0.85rem 1rem; border-radius:8px; outline:none; transition:border-color 0.2s; resize:none; width:100%; }
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,212,170,0.1); }
+.form-group select option { background:var(--card); color:var(--white); }
+.form-group textarea { height:120px; }
+.form-submit { background:linear-gradient(135deg,var(--teal),var(--electric)); color:var(--bg); font-family:var(--font-head); font-weight:800; font-size:1rem; padding:1rem 2rem; border:none; border-radius:8px; cursor:pointer; width:100%; transition:all 0.25s; letter-spacing:0.03em; }
+.form-submit:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,212,170,0.4); }
+.form-submit:disabled { opacity:0.7; cursor:default; transform:none; }
+
+
+/* ── SALES SECTION ── */
+#sales { background: var(--bg); }
+.sales-top { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-bottom:3rem; align-items:start; }
+.pricing-cards { display:flex; flex-direction:column; gap:1rem; }
+.pricing-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:all 0.3s; cursor:pointer; }
+.pricing-card:hover { border-color:rgba(0,212,170,0.4); transform:translateY(-2px); }
+.pricing-card.active { border-color:var(--teal); box-shadow:0 0 0 2px rgba(0,212,170,0.2); }
+.pricing-card-header { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.4rem; }
+.pricing-card-left { display:flex; align-items:center; gap:1rem; }
+.pricing-badge { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.pricing-badge.starter { background:rgba(14,165,233,0.15); }
+.pricing-badge.pro { background:rgba(0,212,170,0.15); }
+.pricing-badge.enterprise { background:rgba(57,255,110,0.12); }
+.pricing-badge.custom { background:rgba(245,158,11,0.15); }
+.pricing-card h4 { font-family:var(--font-head); font-size:0.95rem; font-weight:700; margin-bottom:0.1rem; }
+.pricing-card .tile-count { font-size:0.78rem; color:var(--muted); }
+.pricing-card-price { text-align:right; }
+.pricing-card-price .price-main { font-family:var(--font-head); font-size:1.3rem; font-weight:800; color:var(--electric); display:block; line-height:1; }
+.pricing-card-price .price-sub { font-size:0.7rem; color:var(--muted); }
+.pricing-card-body { padding:0 1.4rem 1.2rem; border-top:1px solid rgba(255,255,255,0.05); display:none; }
+.pricing-card.active .pricing-card-body { display:block; padding-top:1rem; }
+.price-breakdown { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1rem; }
+.pb-row { display:flex; justify-content:space-between; font-size:0.83rem; }
+.pb-row .pb-label { color:var(--muted); }
+.pb-row .pb-val { font-weight:600; color:var(--white); }
+.pb-total { display:flex; justify-content:space-between; padding:0.7rem 0.9rem; background:rgba(0,212,170,0.08); border:1px solid rgba(0,212,170,0.2); border-radius:8px; margin-top:0.5rem; }
+.pb-total .pb-label { color:var(--teal); font-weight:600; font-size:0.85rem; }
+.pb-total .pb-val { color:var(--electric); font-family:var(--font-head); font-weight:800; font-size:1rem; }
+.pricing-tag-row { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.8rem; }
+.ptag { font-size:0.7rem; font-weight:600; padding:0.2rem 0.55rem; border-radius:100px; }
+.ptag.green { background:rgba(57,255,110,0.1); color:var(--electric); border:1px solid rgba(57,255,110,0.2); }
+.ptag.blue { background:rgba(14,165,233,0.1); color:var(--blue); border:1px solid rgba(14,165,233,0.2); }
+.ptag.teal { background:rgba(0,212,170,0.1); color:var(--teal); border:1px solid rgba(0,212,170,0.2); }
+.ptag.amber { background:rgba(245,158,11,0.1); color:#f59e0b; border:1px solid rgba(245,158,11,0.2); }
+.calc-panel { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; position:sticky; top:6rem; }
+.calc-header { background:linear-gradient(135deg,#081a2e,#0a2540); padding:1.4rem 1.8rem; border-bottom:1px solid var(--border); }
+.calc-header h3 { font-family:var(--font-head); font-size:1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem; }
+.calc-header p { font-size:0.8rem; color:var(--muted); margin-top:0.2rem; }
+.calc-body { padding:1.8rem; display:flex; flex-direction:column; gap:1.4rem; }
+.calc-field label { font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:0.5rem; }
+.calc-input-wrap { position:relative; }
+.calc-input-wrap input[type=number] { background:var(--bg); border:1px solid var(--border); color:var(--white); font-family:var(--font-head); font-size:1.1rem; font-weight:700; padding:0.75rem 3.5rem 0.75rem 1rem; border-radius:8px; width:100%; outline:none; transition:border-color 0.2s; -moz-appearance:textfield; }
+.calc-input-wrap input[type=number]::-webkit-outer-spin-button,
+.calc-input-wrap input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.calc-input-wrap input[type=number]:focus { border-color:var(--teal); }
+.calc-input-wrap .unit { position:absolute; right:1rem; top:50%; transform:translateY(-50%); font-size:0.78rem; color:var(--muted); pointer-events:none; }
+.calc-slider { width:100%; accent-color:var(--teal); cursor:pointer; height:4px; }
+.calc-slider-labels { display:flex; justify-content:space-between; font-size:0.7rem; color:var(--muted); margin-top:0.4rem; }
+.calc-divider { height:1px; background:var(--border); }
+.calc-results { display:flex; flex-direction:column; gap:0.5rem; }
+.calc-result-row { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border-radius:8px; background:rgba(255,255,255,0.02); font-size:0.85rem; }
+.calc-result-row .cr-label { color:var(--muted); display:flex; align-items:center; gap:0.5rem; }
+.calc-result-row .cr-val { font-family:var(--font-head); font-weight:700; color:var(--white); }
+.calc-total-box { background:linear-gradient(135deg,rgba(0,212,170,0.1),rgba(57,255,110,0.07)); border:1px solid rgba(0,212,170,0.3); border-radius:12px; padding:1.2rem; margin-top:0.5rem; }
+.calc-total-box .ct-label { font-size:0.78rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.3rem; }
+.calc-total-box .ct-val { font-family:var(--font-head); font-size:2rem; font-weight:800; color:var(--electric); line-height:1; }
+.calc-total-box .ct-range { font-size:0.78rem; color:var(--muted); margin-top:0.2rem; }
+.calc-cta { background:linear-gradient(135deg,var(--teal),var(--electric)); color:var(--bg); font-family:var(--font-head); font-weight:800; font-size:0.9rem; padding:0.9rem; border:none; border-radius:8px; cursor:pointer; width:100%; letter-spacing:0.03em; transition:all 0.25s; }
+.calc-cta:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,212,170,0.35); }
+.compare-table-wrap { margin-top:3rem; overflow-x:auto; }
+.compare-table-wrap h3 { font-family:var(--font-head); font-size:1.3rem; font-weight:800; margin-bottom:1.5rem; }
+.compare-table-wrap h3 em { font-style:normal; color:var(--teal); }
+table.compare { width:100%; border-collapse:collapse; font-size:0.88rem; }
+table.compare th { background:linear-gradient(135deg,#081a2e,#0a2540); padding:0.9rem 1.2rem; text-align:left; font-family:var(--font-head); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); border-bottom:1px solid var(--border); }
+table.compare th:first-child { color:var(--white); }
+table.compare td { padding:0.85rem 1.2rem; border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:middle; color:var(--muted); }
+table.compare td:first-child { color:var(--white); font-weight:500; }
+table.compare td.price-cell { font-family:var(--font-head); font-weight:800; color:var(--electric); font-size:0.95rem; }
+table.compare tr:hover td { background:rgba(0,212,170,0.03); }
+table.compare tr.total-row td { border-top:2px solid var(--border); font-weight:700; background:rgba(0,212,170,0.05); color:var(--white); border-bottom:none; }
+table.compare tr.total-row td.price-cell { color:var(--electric); font-size:1.05rem; }
+.check { color:var(--electric); }
+.dash { color:var(--muted); }
+.why-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+.why-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.5rem; text-align:center; transition:all 0.3s; }
+.why-card:hover { border-color:rgba(0,212,170,0.3); transform:translateY(-3px); }
+.why-icon { font-size:2rem; margin-bottom:0.75rem; }
+.why-card h4 { font-family:var(--font-head); font-size:0.95rem; font-weight:700; margin-bottom:0.4rem; }
+.why-card p { font-size:0.82rem; color:var(--muted); line-height:1.6; }
+.why-highlight { color:var(--electric); font-weight:700; }
+.energy-badge { display:inline-flex; align-items:center; gap:0.4rem; background:rgba(57,255,110,0.1); border:1px solid rgba(57,255,110,0.25); color:var(--electric); font-size:0.75rem; font-weight:700; padding:0.25rem 0.7rem; border-radius:100px; margin-top:0.5rem; }
+
+
+/* FOOTER */
+footer { background:var(--bg); border-top:1px solid var(--border); padding:3rem 4rem; display:flex; align-items:center; justify-content:space-between; }
+.footer-brand { font-family:var(--font-head); font-size:1.3rem; font-weight:800; }
+.footer-brand span { color:var(--electric); }
+.footer-tagline { font-size:0.82rem; color:var(--muted); margin-top:0.3rem; }
+.footer-links { display:flex; gap:2rem; }
+.footer-links a { font-size:0.82rem; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:var(--teal); }
+.footer-copy { font-size:0.78rem; color:var(--muted); }
+
+/* STEP BURST */
+.step-burst { position:fixed; pointer-events:none; z-index:9999; font-size:1.5rem; animation:burst 0.8s ease forwards; }
+@keyframes burst { 0%{transform:scale(0) rotate(0deg);opacity:1;} 100%{transform:scale(2.5) rotate(20deg) translateY(-60px);opacity:0;} }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;} .nav-links{display:none;} section{padding:4rem 1.5rem;} #hero{padding:7rem 1.5rem 3rem;}
+  .hero-stats{gap:1.5rem;} .problem-grid,.solution-layout,.product-grid,.steps-container,.benefits-layout,.business-grid,.contact-layout{grid-template-columns:1fr;}
+  .cases-grid{grid-template-columns:repeat(2,1fr);} .team-grid{grid-template-columns:repeat(2,1fr);} .dashboard-metrics{grid-template-columns:repeat(2,1fr);}
+  .dashboard-bottom{grid-template-columns:1fr;} .steps-connector{display:none;} footer{flex-direction:column;gap:2rem;text-align:center;} .form-row{grid-template-columns:1fr;}
+  .vision-timeline{flex-direction:column;gap:2rem;} .vision-timeline::before{display:none;}
+  .sales-top{grid-template-columns:1fr;} .why-row{grid-template-columns:1fr;} .calc-panel{position:static;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Step<span>Volt</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#sales">Pricing</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get In Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> Kinetic Energy Innovation · Group 5</div>
+    <h1 class="hero-title">Power in<br><span class="line2">Every</span><br><span class="line3">Step.</span></h1>
+    <p class="hero-desc">StepVolt converts wasted human footstep energy into clean electricity using piezoelectric technology — powering the smart cities of tomorrow.</p>
+    <div class="hero-btns">
+      <a href="#dashboard" class="btn-primary">⚡ View Live Dashboard</a>
+      <a href="#contact" class="btn-secondary">📞 Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-val">5–7W</span><span class="stat-label">Per Step</span></div>
+      <div class="stat-item"><span class="stat-val">15+</span><span class="stat-label">Year Lifespan</span></div>
+      <div class="stat-item"><span class="stat-val">0 kg</span><span class="stat-label">CO₂ Emitted</span></div>
+      <div class="stat-item"><span class="stat-val">24/7</span><span class="stat-label">Indoor/Outdoor</span></div>
+    </div>
+  </div>
+  <div class="footstep-trail">
+    <div class="footstep">👣</div>
+    <div class="footstep">⚡</div>
+    <div class="footstep">💡</div>
+    <div class="footstep">🔋</div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label">The Challenge</div>
+    <h2 class="section-title">A world <em>wasting</em> its energy</h2>
+    <p class="section-sub">Urban India is growing fast — but our energy systems aren't keeping up. Every day, billions of footsteps go to waste.</p>
+    <div class="problem-grid">
+      <div class="problem-big problem-card">
+        <div class="problem-big-stat">3.5Bn+</div>
+        <div class="problem-big-text">
+          <h3>Daily Footsteps Wasted in Public Spaces</h3>
+          <p>Railway stations, airports, malls, and campuses collectively see billions of footsteps every single day — every one a missed opportunity to generate clean energy.</p>
+        </div>
+      </div>
+      <div class="problem-card"><div class="problem-icon">⚡</div><h3>Rising Electricity Demand</h3><p>Urban India's electricity needs are growing faster than supply — straining the national grid and pushing energy costs higher every year.</p></div>
+      <div class="problem-card"><div class="problem-icon">🏭</div><h3>Fossil Fuel Dependency</h3><p>India still relies heavily on coal for over 70% of its power. The shift to distributed renewable sources is not just desirable — it's urgent.</p></div>
+      <div class="problem-card"><div class="problem-icon">🏙️</div><h3>No Street-Level Micro Power</h3><p>Smart cities need local power for sensors, CCTV, EV chargers, and streetlights. Centralised grids can't efficiently serve these small, distributed loads.</p></div>
+      <div class="problem-card"><div class="problem-icon">🌱</div><h3>Sustainability Pressure</h3><p>Cities need innovative, complementary clean energy sources — not just large-scale solar or wind, but hyper-local solutions embedded in everyday infrastructure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="solution-layout">
+      <div>
+        <div class="section-label">Our Innovation</div>
+        <h2 class="section-title">Turning footsteps into <em>electricity</em></h2>
+        <p class="section-sub">StepVolt embeds piezoelectric crystals beneath floor tiles. When you walk over them, pressure deforms the crystals and generates an electric charge — instantly and silently.</p>
+        <div class="solution-features">
+          <div class="feature-row"><div class="feature-icon">🪨</div><div><h4>Piezoelectricity</h4><p>Certain crystals (like PZT) generate voltage when compressed. No fuel, no solar — just physics. Proven technology, new application.</p></div></div>
+          <div class="feature-row"><div class="feature-icon">📐</div><div><h4>30×30cm Smart Tiles</h4><p>Drop-in panels that fit standard floor grids — no demolition, no structural changes, zero downtime during installation.</p></div></div>
+          <div class="feature-row"><div class="feature-icon">📡</div><div><h4>IoT-Connected Grid</h4><p>Every tile reports live energy output to our cloud dashboard. Predictive maintenance, remote monitoring, real-time insights.</p></div></div>
+          <div class="feature-row"><div class="feature-icon">🔋</div><div><h4>LiFePO4 Storage</h4><p>Modular battery packs capture energy bursts from footsteps and deliver steady DC power to lights, sensors, and EV chargers.</p></div></div>
+        </div>
+      </div>
+      <div class="solution-visual">
+        <div class="tile-diagram">
+          <div class="orbit orbit-1"><div class="orbit-dot">⚡</div><div class="orbit-dot">💡</div></div>
+          <div class="orbit orbit-2"><div class="orbit-dot">🔋</div><div class="orbit-dot">📡</div></div>
+          <div class="tile-center">👣</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 4rem;">
+      <div class="section-label" style="justify-content:center">The Process</div>
+      <h2 class="section-title">How it works in <em>4 steps</em></h2>
+      <p class="section-sub" style="margin:0 auto">From a simple footstep to powering real devices — the StepVolt process is elegant and automatic.</p>
+    </div>
+    <div class="steps-container">
+      <div class="steps-connector"></div>
+      <div class="step-item"><div class="step-circle">👣<span class="step-num">1</span></div><h3>Step on Tile</h3><p>Pedestrian walks over a StepVolt tile, applying 60–90 kg of downward force to the panel surface.</p></div>
+      <div class="step-item"><div class="step-circle">⚡<span class="step-num">2</span></div><h3>Pressure → Energy</h3><p>Piezoelectric crystals deform under pressure, generating bursts of alternating current electricity.</p></div>
+      <div class="step-item"><div class="step-circle">🔋<span class="step-num">3</span></div><h3>Store in Battery</h3><p>A rectifier converts AC to DC. Smart controller stores energy in LiFePO4 battery packs for steady output.</p></div>
+      <div class="step-item"><div class="step-circle">💡<span class="step-num">4</span></div><h3>Power Devices</h3><p>Clean DC power flows to streetlights, CCTV cameras, Wi-Fi hotspots, IoT sensors, and EV chargers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT COMPONENTS -->
+<section id="product">
+  <div class="container">
+    <div class="section-label">System Architecture</div>
+    <h2 class="section-title">The <em>StepVolt</em> system</h2>
+    <p class="section-sub">Four core components working in harmony to turn footsteps into reliable, usable power.</p>
+    <div class="product-grid">
+      <div class="product-card"><div class="product-icon-wrap">🪨</div><div><h3>Energy Tiles</h3><p>30×30cm piezoelectric flooring panels with reinforced polymer casing. Rated for 20 million+ compressions. Fits any standard floor grid — no structural changes required.</p><span class="product-tag">Core Hardware</span></div></div>
+      <div class="product-card"><div class="product-icon-wrap">🔌</div><div><h3>Rectifier Unit</h3><p>Converts irregular AC piezo output into smooth, regulated DC current. Built-in voltage stabiliser ensures consistent power quality regardless of footstep intensity.</p><span class="product-tag">Power Electronics</span></div></div>
+      <div class="product-card"><div class="product-icon-wrap">🔋</div><div><h3>Battery Storage</h3><p>Modular LiFePO4 packs scalable from 1 kWh to 100 kWh. Long cycle life, thermal stability, and safe chemistry — ideal for public infrastructure deployment.</p><span class="product-tag">Energy Storage</span></div></div>
+      <div class="product-card"><div class="product-icon-wrap">📡</div><div><h3>IoT Controller</h3><p>Real-time monitoring via cloud dashboard. Tracks watt output per tile, battery levels, and predictive maintenance alerts. Remote firmware updates over-the-air.</p><span class="product-tag">Smart Management</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DASHBOARD -->
+<section id="dashboard">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 3rem;">
+      <div class="section-label" style="justify-content:center">🔥 Live System</div>
+      <h2 class="section-title">Real-Time <em>Dashboard</em></h2>
+      <p class="section-sub" style="margin:0 auto">Watch simulated StepVolt data update in real time. Hit the button to simulate footstep energy generation.</p>
+    </div>
+    <div class="dashboard-wrapper">
+      <div class="dashboard-header">
+        <h3><span class="live-dot"></span> StepVolt Live Monitor — Station Alpha</h3>
+        <span class="dash-time" id="dashTime">--:--:--</span>
+      </div>
+      <div class="dashboard-metrics">
+        <div class="metric-card steps">
+          <div class="metric-icon">👣</div>
+          <span class="metric-val" id="totalSteps">0</span>
+          <div class="metric-label">Total Steps</div>
+        </div>
+        <div class="metric-card energy">
+          <div class="metric-icon">⚡</div>
+          <span class="metric-val" id="energyGen">0.0 mWh</span>
+          <div class="metric-label">Energy Generated</div>
+        </div>
+        <div class="metric-card battery">
+          <div class="metric-icon">🔋</div>
+          <span class="metric-val" id="batteryPct">42%</span>
+          <div class="metric-label">Battery Level</div>
+          <div class="battery-bar"><div class="battery-fill" id="batteryFill" style="width:42%"></div></div>
+        </div>
+        <div class="metric-card devices">
+          <div class="metric-icon">💡</div>
+          <span class="metric-val" id="devicesPowered">3</span>
+          <div class="metric-label">Devices Powered</div>
+        </div>
+      </div>
+      <div class="dashboard-bottom">
+        <div class="chart-panel">
+          <h4>Energy per hour (last 7h)</h4>
+          <div class="bar-chart">
+            <div class="bar" style="height:45%"><span class="bar-label">6AM</span></div>
+            <div class="bar" style="height:65%"><span class="bar-label">7AM</span></div>
+            <div class="bar" style="height:80%"><span class="bar-label">8AM</span></div>
+            <div class="bar" style="height:55%"><span class="bar-label">9AM</span></div>
+            <div class="bar" style="height:70%"><span class="bar-label">10AM</span></div>
+            <div class="bar" style="height:90%"><span class="bar-label">11AM</span></div>
+            <div class="bar" id="lastBar" style="height:40%"><span class="bar-label">Now</span></div>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <h4>Activity Log</h4>
+          <div class="mini-log" id="activityLog">
+            <div class="log-entry"><span class="log-time">--:--:--</span>&nbsp;System ready. Awaiting footsteps...</div>
+          </div>
+        </div>
+      </div>
+      <div class="simulate-area">
+        <button class="simulate-btn" id="simBtn" onclick="simulateStep(event)">
+          👣 Simulate Step
+        </button>
+        <span class="simulate-hint">Each click simulates a footstep on a StepVolt tile — watch the numbers update live!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="usecases">
+  <div class="container">
+    <div class="section-label">Deployment</div>
+    <h2 class="section-title">Where <em>StepVolt</em> shines</h2>
+    <p class="section-sub">Any high-footfall space is a potential power plant. Here's where we deploy first.</p>
+    <div class="cases-grid">
+      <div class="case-card"><div class="case-emoji">🚉</div><h3>Railway & Metro Stations</h3><p>Highest footfall in India. CSMT alone sees 4M+ passengers daily. Continuous tile activation around the clock.</p><div class="case-stat">500K+ steps/day</div></div>
+      <div class="case-card"><div class="case-emoji">✈️</div><h3>Airports</h3><p>Check-in halls, departure gates, and terminals offer massive floor areas with constant international and domestic traffic.</p><div class="case-stat">1M+ steps/day</div></div>
+      <div class="case-card"><div class="case-emoji">🏬</div><h3>Shopping Malls</h3><p>Long dwell times, large tile-able corridors, and food courts. Great ROI on tile investment for mall developers.</p><div class="case-stat">200K+ steps/day</div></div>
+      <div class="case-card"><div class="case-emoji">🏫</div><h3>Colleges & Campuses</h3><p>Canteens, corridors, and entry gates provide steady student traffic. Perfect for pilot deployments and demonstrations.</p><div class="case-stat">100K+ steps/day</div></div>
+      <div class="case-card"><div class="case-emoji">🏟️</div><h3>Stadiums & Venues</h3><p>Event-day crowd movement generates massive peak energy bursts. Up to 100,000 people through gates in hours.</p><div class="case-stat">80K+ steps/event</div></div>
+      <div class="case-card"><div class="case-emoji">🏥</div><h3>Hospitals</h3><p>Corridors and lobbies provide consistent foot traffic 24 hours a day, 365 days a year — ideal for steady base load.</p><div class="case-stat">60K+ steps/day</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="container">
+    <div class="benefits-layout">
+      <div>
+        <div class="section-label">Advantages</div>
+        <h2 class="section-title">Why <em>StepVolt</em> wins</h2>
+        <p class="section-sub">No competitor combines piezoelectric harvesting, IoT monitoring, and modular installation in a single drop-in product.</p>
+        <div class="benefits-list">
+          <div class="benefit-row"><div class="benefit-check">🌱</div><span>100% renewable — zero carbon in operation</span></div>
+          <div class="benefit-row"><div class="benefit-check">⛽</div><span>No fuel or external power input required</span></div>
+          <div class="benefit-row"><div class="benefit-check">🌙</div><span>Works 24/7 — indoors, outdoors, day &amp; night</span></div>
+          <div class="benefit-row"><div class="benefit-check">🔩</div><span>No moving parts — 15+ year lifespan, low maintenance</span></div>
+          <div class="benefit-row"><div class="benefit-check">📐</div><span>Drop-in installation — no demolition or structural work</span></div>
+          <div class="benefit-row"><div class="benefit-check">📡</div><span>Real-time IoT monitoring and predictive maintenance</span></div>
+          <div class="benefit-row"><div class="benefit-check">🏙️</div><span>Directly supports India's Smart City Mission</span></div>
+          <div class="benefit-row"><div class="benefit-check">📈</div><span>Modular — scale from 10 tiles to 10,000 tiles</span></div>
+        </div>
+      </div>
+      <div class="benefits-visual">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="big-stat-circle">
+          <div class="big-num">6W</div>
+          <div class="big-label">generated per<br>single footstep</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 3rem;">
+      <div class="section-label" style="justify-content:center">The Builders</div>
+      <h2 class="section-title">Meet <em>Group 5</em></h2>
+      <p class="section-sub" style="margin:0 auto">Eleven engineers, innovators, and thinkers united by one mission: power from every step.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">AJ</div><h4>Ajay</h4><div class="team-role">Sustainability &amp; Vision Lead</div><div class="team-id">AP24110011016</div></div>
+      <div class="team-card"><div class="team-avatar">MK</div><h4>Manikanth</h4><div class="team-role">Customer Relations Manager</div><div class="team-id">AP24110011006</div></div>
+      <div class="team-card"><div class="team-avatar">SM</div><h4>Shanmukh</h4><div class="team-role">Marketing &amp; Branding Head</div><div class="team-id">AP24110011010</div></div>
+      <div class="team-card"><div class="team-avatar">JT</div><h4>Jithendra</h4><div class="team-role">Business Development Manager</div><div class="team-id">AP24110010997</div></div>
+      <div class="team-card"><div class="team-avatar">NK</div><h4>Nanda Kumar</h4><div class="team-role">CEO</div><div class="team-id">AP24110011034</div></div>
+      <div class="team-card"><div class="team-avatar">SD</div><h4>Sandeep</h4><div class="team-role">Market Research Head</div><div class="team-id">AP24110010992</div></div>
+      <div class="team-card"><div class="team-avatar">BH</div><h4>Bharath</h4><div class="team-role">Solution Architect</div><div class="team-id">AP24110010982</div></div>
+      <div class="team-card"><div class="team-avatar">UD</div><h4>Uday</h4><div class="team-role">Chief Innovation Officer</div><div class="team-id">AP24110011084</div></div>
+      <div class="team-card"><div class="team-avatar">VJ</div><h4>Vijay</h4><div class="team-role">Problem Research Analyst</div><div class="team-id">AP24110011059</div></div>
+      <div class="team-card"><div class="team-avatar">SV</div><h4>Saravan</h4><div class="team-role">Financial Analyst</div><div class="team-id">AP24110010936</div></div>
+      <div class="team-card"><div class="team-avatar">DR</div><h4>Dheeraj</h4><div class="team-role">Product &amp; Hardware Designer</div><div class="team-id">AP24110011154</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section id="business">
+  <div class="container">
+    <div class="section-label">Revenue Model</div>
+    <h2 class="section-title">How <em>StepVolt</em> earns</h2>
+    <p class="section-sub">Dual-channel B2G + B2B approach ensures large contract revenue and scalable commercial growth.</p>
+    <div class="business-grid">
+      <div class="biz-section">
+        <h3>🏛️ Who Buys StepVolt</h3>
+        <div class="biz-items">
+          <div class="biz-item"><div class="biz-item-icon">🏛️</div><div><h4>State / City Government</h4><p>Smart City Mission installations &amp; public infrastructure</p></div></div>
+          <div class="biz-item"><div class="biz-item-icon">🚉</div><div><h4>Indian Railways / DMRC</h4><p>Station corridor &amp; platform tiling at scale</p></div></div>
+          <div class="biz-item"><div class="biz-item-icon">✈️</div><div><h4>Airport Authority of India</h4><p>Terminal flooring and aerobridges</p></div></div>
+          <div class="biz-item"><div class="biz-item-icon">🏬</div><div><h4>Mall Developers &amp; REITs</h4><p>Corridor, lobby, and entry tiling projects</p></div></div>
+          <div class="biz-item"><div class="biz-item-icon">🏫</div><div><h4>Educational Institutions</h4><p>Campus pilots, canteen &amp; corridor tiling</p></div></div>
+        </div>
+      </div>
+      <div class="biz-section">
+        <h3>💹 How We Earn</h3>
+        <div class="biz-items">
+          <div class="biz-item"><div class="biz-item-icon">🏗️</div><div><h4>Hardware Sales</h4><p>Tiles, controllers, and battery units sold per project</p><span class="revenue-pill">Primary Revenue</span></div></div>
+          <div class="biz-item"><div class="biz-item-icon">🔧</div><div><h4>Installation Charges</h4><p>Per sq. metre project cost, labour and commissioning</p><span class="revenue-pill">One-time</span></div></div>
+          <div class="biz-item"><div class="biz-item-icon">📋</div><div><h4>Annual Maintenance</h4><p>Yearly service fee — predictable recurring revenue stream</p><span class="revenue-pill">Recurring ♻️</span></div></div>
+          <div class="biz-item"><div class="biz-item-icon">💹</div><div><h4>Energy Savings Share</h4><p>% of client's electricity bill savings shared back to us</p><span class="revenue-pill">Performance-based</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SALES SECTION -->
+<section id="sales">
+  <div class="container">
+    <div class="section-label">Pricing &amp; Calculator</div>
+    <h2 class="section-title">Transparent <em>Pricing</em> — No Surprises</h2>
+    <p class="section-sub">Every tile, every wire, every controller — priced clearly. Click a package to see the full breakdown, or use the live calculator for your exact space.</p>
+
+    <div class="sales-top">
+
+      <!-- LEFT: PRICING PACKAGES -->
+      <div class="pricing-cards">
+
+        <!-- STARTER -->
+        <div class="pricing-card active" onclick="toggleCard(this)">
+          <div class="pricing-card-header">
+            <div class="pricing-card-left">
+              <div class="pricing-badge starter">🏫</div>
+              <div>
+                <h4>Starter Kit</h4>
+                <div class="tile-count">10 Tiles · ~0.9 m²</div>
+              </div>
+            </div>
+            <div class="pricing-card-price">
+              <span class="price-main">₹9,500</span>
+              <span class="price-sub">all-inclusive</span>
+            </div>
+          </div>
+          <div class="pricing-card-body">
+            <div class="price-breakdown">
+              <div class="pb-row"><span class="pb-label">🪨 Tiles (₹600 × 10)</span><span class="pb-val">₹6,000</span></div>
+              <div class="pb-row"><span class="pb-label">📡 IoT Controller</span><span class="pb-val">₹400</span></div>
+              <div class="pb-row"><span class="pb-label">🔋 Wiring + Battery/Capacitor</span><span class="pb-val">₹1,200</span></div>
+              <div class="pb-row"><span class="pb-label">🔧 Frame + Installation</span><span class="pb-val">₹1,500</span></div>
+              <div class="pb-total">
+                <span class="pb-label">✅ Total Estimate</span>
+                <span class="pb-val">₹9,000 – ₹10,000</span>
+              </div>
+            </div>
+            <div class="pricing-tag-row">
+              <span class="ptag blue">Best for colleges</span>
+              <span class="ptag green">Pilot ready</span>
+              <span class="ptag teal">Quick install</span>
+            </div>
+            <div class="energy-badge">⚡ Generates ~0.5–1 Wh/hr at avg footfall</div>
+          </div>
+        </div>
+
+        <!-- PRO -->
+        <div class="pricing-card" onclick="toggleCard(this)">
+          <div class="pricing-card-header">
+            <div class="pricing-card-left">
+              <div class="pricing-badge pro">🏬</div>
+              <div>
+                <h4>Pro Package</h4>
+                <div class="tile-count">50 Tiles · ~4.5 m²</div>
+              </div>
+            </div>
+            <div class="pricing-card-price">
+              <span class="price-main">₹42,500</span>
+              <span class="price-sub">all-inclusive</span>
+            </div>
+          </div>
+          <div class="pricing-card-body">
+            <div class="price-breakdown">
+              <div class="pb-row"><span class="pb-label">🪨 Tiles (₹600 × 50)</span><span class="pb-val">₹30,000</span></div>
+              <div class="pb-row"><span class="pb-label">📡 IoT Controller (advanced)</span><span class="pb-val">₹1,500</span></div>
+              <div class="pb-row"><span class="pb-label">🔋 Wiring + 5 kWh Battery</span><span class="pb-val">₹5,500</span></div>
+              <div class="pb-row"><span class="pb-label">🔧 Frame + Installation</span><span class="pb-val">₹4,000</span></div>
+              <div class="pb-row"><span class="pb-label">📋 1-Year Maintenance</span><span class="pb-val">₹1,500</span></div>
+              <div class="pb-total">
+                <span class="pb-label">✅ Total Estimate</span>
+                <span class="pb-val">₹40,000 – ₹45,000</span>
+              </div>
+            </div>
+            <div class="pricing-tag-row">
+              <span class="ptag teal">Malls &amp; lobbies</span>
+              <span class="ptag green">IoT included</span>
+              <span class="ptag blue">1-yr support</span>
+            </div>
+            <div class="energy-badge">⚡ Generates ~3–6 Wh/hr at avg footfall</div>
+          </div>
+        </div>
+
+        <!-- ENTERPRISE -->
+        <div class="pricing-card" onclick="toggleCard(this)">
+          <div class="pricing-card-header">
+            <div class="pricing-card-left">
+              <div class="pricing-badge enterprise">🚉</div>
+              <div>
+                <h4>Enterprise</h4>
+                <div class="tile-count">200 Tiles · ~18 m²</div>
+              </div>
+            </div>
+            <div class="pricing-card-price">
+              <span class="price-main">₹1.58L</span>
+              <span class="price-sub">all-inclusive</span>
+            </div>
+          </div>
+          <div class="pricing-card-body">
+            <div class="price-breakdown">
+              <div class="pb-row"><span class="pb-label">🪨 Tiles (₹575 × 200)</span><span class="pb-val">₹1,15,000</span></div>
+              <div class="pb-row"><span class="pb-label">📡 Central IoT Hub + App</span><span class="pb-val">₹5,000</span></div>
+              <div class="pb-row"><span class="pb-label">🔋 Wiring + 20 kWh Battery</span><span class="pb-val">₹18,000</span></div>
+              <div class="pb-row"><span class="pb-label">🔧 Frame + Professional Install</span><span class="pb-val">₹12,000</span></div>
+              <div class="pb-row"><span class="pb-label">📋 2-Year AMC</span><span class="pb-val">₹8,000</span></div>
+              <div class="pb-total">
+                <span class="pb-label">✅ Total Estimate</span>
+                <span class="pb-val">₹1.55L – ₹1.65L</span>
+              </div>
+            </div>
+            <div class="pricing-tag-row">
+              <span class="ptag green">Metro stations</span>
+              <span class="ptag teal">Volume discount</span>
+              <span class="ptag blue">2-yr AMC</span>
+            </div>
+            <div class="energy-badge">⚡ Generates ~15–25 Wh/hr at metro footfall</div>
+          </div>
+        </div>
+
+        <!-- CUSTOM -->
+        <div class="pricing-card" onclick="toggleCard(this)">
+          <div class="pricing-card-header">
+            <div class="pricing-card-left">
+              <div class="pricing-badge custom">🏛️</div>
+              <div>
+                <h4>Government / Custom</h4>
+                <div class="tile-count">500+ Tiles · Full Corridors</div>
+              </div>
+            </div>
+            <div class="pricing-card-price">
+              <span class="price-main">Custom</span>
+              <span class="price-sub">quote on request</span>
+            </div>
+          </div>
+          <div class="pricing-card-body">
+            <div class="price-breakdown">
+              <div class="pb-row"><span class="pb-label">🪨 Tiles (bulk rate ₹520–₹550)</span><span class="pb-val">Negotiable</span></div>
+              <div class="pb-row"><span class="pb-label">📡 Multi-zone IoT Network</span><span class="pb-val">Included</span></div>
+              <div class="pb-row"><span class="pb-label">🔋 Grid-scale Battery System</span><span class="pb-val">Site-specific</span></div>
+              <div class="pb-row"><span class="pb-label">🔧 EPC Contract (full turnkey)</span><span class="pb-val">Per project</span></div>
+              <div class="pb-row"><span class="pb-label">📋 5-Year AMC + SLA</span><span class="pb-val">Included</span></div>
+              <div class="pb-total">
+                <span class="pb-label">✅ Contact for Quote</span>
+                <span class="pb-val">Let's talk →</span>
+              </div>
+            </div>
+            <div class="pricing-tag-row">
+              <span class="ptag amber">Smart City eligible</span>
+              <span class="ptag teal">Tender support</span>
+              <span class="ptag green">5-yr SLA</span>
+            </div>
+            <div class="energy-badge">⚡ Designed for 50,000–500,000+ steps/day</div>
+          </div>
+        </div>
+
+      </div><!-- end pricing-cards -->
+
+      <!-- RIGHT: LIVE CALCULATOR -->
+      <div class="calc-panel">
+        <div class="calc-header">
+          <h3>🧮 Live Price Calculator</h3>
+          <p>Enter your space size or tile count — we'll compute everything instantly.</p>
+        </div>
+        <div class="calc-body">
+
+          <div class="calc-field">
+            <label>Area of your space (sq. metres)</label>
+            <div class="calc-input-wrap">
+              <input type="number" id="calcArea" value="9" min="1" max="5000" oninput="syncFromArea()">
+              <span class="unit">m²</span>
+            </div>
+            <input type="range" class="calc-slider" id="areaSlider" min="1" max="500" value="9" oninput="syncSliderArea()">
+            <div class="calc-slider-labels"><span>1 m²</span><span>250 m²</span><span>500 m²</span></div>
+          </div>
+
+          <div class="calc-field">
+            <label>Number of tiles</label>
+            <div class="calc-input-wrap">
+              <input type="number" id="calcTiles" value="100" min="1" max="55000" oninput="syncFromTiles()">
+              <span class="unit">tiles</span>
+            </div>
+            <input type="range" class="calc-slider" id="tilesSlider" min="1" max="5000" value="100" oninput="syncSliderTiles()">
+            <div class="calc-slider-labels"><span>1</span><span>2,500</span><span>5,000+</span></div>
+          </div>
+
+          <div class="calc-divider"></div>
+
+          <div class="calc-results">
+            <div class="calc-result-row">
+              <span class="cr-label">🪨 Tiles cost</span>
+              <span class="cr-val" id="crTiles">—</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="cr-label">📡 Controller</span>
+              <span class="cr-val" id="crController">—</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="cr-label">🔋 Wiring + Battery</span>
+              <span class="cr-val" id="crBattery">—</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="cr-label">🔧 Frame + Install</span>
+              <span class="cr-val" id="crInstall">—</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="cr-label">⚡ Est. energy output</span>
+              <span class="cr-val" id="crEnergy" style="color:var(--electric)">—</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="cr-label">📐 Floor area covered</span>
+              <span class="cr-val" id="crArea">—</span>
+            </div>
+          </div>
+
+          <div class="calc-total-box">
+            <div class="ct-label">Total Estimated Cost</div>
+            <div class="ct-val" id="crTotal">—</div>
+            <div class="ct-range" id="crRange">Enter area or tiles above</div>
+          </div>
+
+          <button class="calc-cta" onclick="requestQuote()">📩 Request a Custom Quote</button>
+
+        </div>
+      </div><!-- end calc-panel -->
+
+    </div><!-- end sales-top -->
+
+    <!-- COMPARISON TABLE -->
+    <div class="compare-table-wrap">
+      <h3>Full <em>Component Breakdown</em> by Package</h3>
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Starter (10 tiles)</th>
+            <th>Pro (50 tiles)</th>
+            <th>Enterprise (200 tiles)</th>
+            <th>Unit Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🪨 Piezo Tiles</td>
+            <td class="price-cell">₹6,000</td>
+            <td class="price-cell">₹30,000</td>
+            <td class="price-cell">₹1,15,000</td>
+            <td>₹520–₹600 / tile</td>
+          </tr>
+          <tr>
+            <td>📡 IoT Controller</td>
+            <td class="price-cell">₹400</td>
+            <td class="price-cell">₹1,500</td>
+            <td class="price-cell">₹5,000</td>
+            <td>Scales with zone count</td>
+          </tr>
+          <tr>
+            <td>🔋 Wiring + Battery</td>
+            <td class="price-cell">₹1,200</td>
+            <td class="price-cell">₹5,500</td>
+            <td class="price-cell">₹18,000</td>
+            <td>Depends on kWh needed</td>
+          </tr>
+          <tr>
+            <td>🔧 Frame + Installation</td>
+            <td class="price-cell">₹1,500</td>
+            <td class="price-cell">₹4,000</td>
+            <td class="price-cell">₹12,000</td>
+            <td>₹80–₹150 / tile</td>
+          </tr>
+          <tr>
+            <td>📋 Maintenance (AMC)</td>
+            <td><span class="dash">—</span></td>
+            <td class="price-cell">₹1,500 / yr</td>
+            <td class="price-cell">₹4,000 / yr</td>
+            <td>Optional add-on</td>
+          </tr>
+          <tr>
+            <td>⚡ Energy Output</td>
+            <td>~0.5–1 Wh/hr</td>
+            <td>~3–6 Wh/hr</td>
+            <td>~15–25 Wh/hr</td>
+            <td>At avg public footfall</td>
+          </tr>
+          <tr>
+            <td>📐 Coverage</td>
+            <td>~0.9 m²</td>
+            <td>~4.5 m²</td>
+            <td>~18 m²</td>
+            <td>11 tiles per m²</td>
+          </tr>
+          <tr class="total-row">
+            <td>✅ Total (approx.)</td>
+            <td class="price-cell">₹9,000–₹10,000</td>
+            <td class="price-cell">₹40,000–₹45,000</td>
+            <td class="price-cell">₹1.55L–₹1.65L</td>
+            <td>Custom for 500+ tiles</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- WHY BUY NOW -->
+    <div class="why-row">
+      <div class="why-card">
+        <div class="why-icon">💸</div>
+        <h4>Low Entry Cost</h4>
+        <p>A 10-tile pilot runs under <span class="why-highlight">₹10,000</span> — affordable for any college, office, or corridor. No heavy infrastructure needed.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔁</div>
+        <h4>Revenue from Day 1</h4>
+        <p>Every step generates power that cuts your electricity bill. Savings start <span class="why-highlight">from the first day</span> of installation.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📈</div>
+        <h4>Scales Infinitely</h4>
+        <p>Start small, prove ROI, then expand. Each new tile costs <span class="why-highlight">₹600</span> and plugs into the same controller with zero extra R&amp;D.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="container">
+    <div class="vision-content">
+      <div class="section-label" style="justify-content:center">The Future</div>
+      <h2 class="section-title" style="text-align:center">Our <em>vision</em> for tomorrow</h2>
+      <p class="section-sub" style="margin:0 auto;text-align:center">We're not just building a product. We're building the energy infrastructure of India's smart cities — one step at a time.</p>
+      <div class="vision-timeline">
+        <div class="vision-step"><div class="vision-dot">🔬</div><div class="vision-year">2024–25</div><h4>Pilot Phase</h4><p>Campus pilots at 3 institutions. Validate energy output and ROI data.</p></div>
+        <div class="vision-step"><div class="vision-dot">🏛️</div><div class="vision-year">2025–26</div><h4>Government Tenders</h4><p>Win Smart City &amp; DMRC contracts. 3 metro station deployments.</p></div>
+        <div class="vision-step"><div class="vision-dot">🏙️</div><div class="vision-year">2027</div><h4>National Scale</h4><p>1,000+ tiles across 10 Indian cities. Become the urban energy standard.</p></div>
+        <div class="vision-step"><div class="vision-dot">🌍</div><div class="vision-year">2030</div><h4>Global Expansion</h4><p>500+ installations worldwide. StepVolt powers the world's busiest cities.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div>
+        <div class="section-label">Let's Connect</div>
+        <h2 class="section-title" style="font-size:2rem">Get in <em>touch</em></h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.5rem;">Have questions about StepVolt? Want to explore a pilot deployment? We'd love to hear from you.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div class="contact-item-text">
+              <span>stepvolt.group5@college.edu</span>
+              <small>Email us anytime</small>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📱</div>
+            <div class="contact-item-text">
+              <span>+91 98765 43210</span>
+              <small>Mon–Fri, 9AM–6PM</small>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🏫</div>
+            <div class="contact-item-text">
+              <span>Group 5 — StepVolt Innovative Solutions</span>
+              <small>Academic Project · 2025–26</small>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <span>Andhra Pradesh, India</span>
+              <small>Available for pilot deployment discussions</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group"><label>Your Name</label><input type="text" placeholder="e.g. Ravi Kumar"></div>
+            <div class="form-group"><label>Organisation</label><input type="text" placeholder="e.g. DMRC, Smart City Corp"></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+          <div class="form-group">
+            <label>Enquiry Type</label>
+            <select>
+              <option value="">Select type...</option>
+              <option>Pilot Deployment Inquiry</option>
+              <option>Partnership / Investment</option>
+              <option>Technical Questions</option>
+              <option>Media / Press</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your space, requirements, or questions..."></textarea></div>
+          <button class="form-submit" id="formSubmitBtn" onclick="submitForm(this)">⚡ Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Step<span>Volt</span></div>
+    <div class="footer-tagline">Every Step Powers the Future 🌱⚡</div>
+  </div>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#sales">Pricing</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 StepVolt Innovative Solutions · Group 5 · Academic Project</div>
+</footer>
+
+<script>
+// ── STATE ──
+var steps = 0;
+var energyMwh = 0;
+var battery = 42;
+var devices = 3;
+
+// ── CLOCK ──
+function updateClock() {
+  var now = new Date();
+  var h = String(now.getHours()).padStart(2,'0');
+  var m = String(now.getMinutes()).padStart(2,'0');
+  var s = String(now.getSeconds()).padStart(2,'0');
+  var el = document.getElementById('dashTime');
+  if (el) el.textContent = h + ':' + m + ':' + s;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── ADD LOG ENTRY ──
+function addLog(msg) {
+  var log = document.getElementById('activityLog');
+  if (!log) return;
+  var now = new Date();
+  var time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
+  var entry = document.createElement('div');
+  entry.className = 'log-entry';
+  entry.innerHTML = '<span class="log-time">' + time + '</span>&nbsp;' + msg;
+  log.insertBefore(entry, log.firstChild);
+  while (log.children.length > 10) log.removeChild(log.lastChild);
+}
+
+// ── UPDATE DASHBOARD ──
+function updateDash() {
+  var sEl = document.getElementById('totalSteps');
+  var eEl = document.getElementById('energyGen');
+  var bEl = document.getElementById('batteryPct');
+  var bFill = document.getElementById('batteryFill');
+  var dEl = document.getElementById('devicesPowered');
+  if (sEl) sEl.textContent = steps.toLocaleString();
+  if (eEl) {
+    if (energyMwh >= 1000) {
+      eEl.textContent = (energyMwh / 1000).toFixed(3) + ' Wh';
+    } else {
+      eEl.textContent = energyMwh.toFixed(1) + ' mWh';
+    }
+  }
+  if (bEl) bEl.textContent = battery.toFixed(1) + '%';
+  if (bFill) bFill.style.width = battery + '%';
+  if (dEl) dEl.textContent = devices;
+}
+
+// ── SIMULATE STEP ──
+function simulateStep(event) {
+  // burst animation
+  var burst = document.createElement('div');
+  burst.className = 'step-burst';
+  burst.textContent = '⚡';
+  burst.style.left = (event.clientX - 20) + 'px';
+  burst.style.top = (event.clientY - 20) + 'px';
+  document.body.appendChild(burst);
+  setTimeout(function(){ if(burst.parentNode) burst.parentNode.removeChild(burst); }, 900);
+
+  // update values
+  var wh = Math.random() * 0.7 + 1.8; // 1.8–2.5 mWh
+  steps += 1;
+  energyMwh = Math.round((energyMwh + wh) * 10) / 10;
+  battery = Math.min(100, Math.round((battery + 0.03) * 10) / 10);
+  devices = Math.min(7, 3 + Math.floor(energyMwh / 100));
+
+  updateDash();
+
+  // flash energy card
+  var card = document.querySelector('.metric-card.energy');
+  if (card) {
+    card.style.borderColor = 'var(--electric)';
+    setTimeout(function(){ card.style.borderColor = ''; }, 400);
+  }
+
+  // pulse the steps value
+  var sEl = document.getElementById('totalSteps');
+  if (sEl) {
+    sEl.style.transform = 'scale(1.2)';
+    setTimeout(function(){ sEl.style.transform = 'scale(1)'; }, 200);
+  }
+
+  // update last bar
+  var lastBar = document.getElementById('lastBar');
+  if (lastBar) {
+    var pct = Math.min(100, 40 + (steps % 30) * 2);
+    lastBar.style.height = pct + '%';
+  }
+
+  // refresh other bars every 5 steps
+  if (steps % 5 === 0) {
+    var bars = document.querySelectorAll('.bar-chart .bar');
+    for (var i = 0; i < bars.length - 1; i++) {
+      bars[i].style.height = (30 + Math.random() * 65) + '%';
+    }
+  }
+
+  addLog('Step #' + steps + ' → +' + wh.toFixed(2) + ' mWh generated');
+}
+
+// ── AUTO BACKGROUND SIMULATION ──
+setInterval(function() {
+  if (Math.random() > 0.4) {
+    var count = Math.floor(Math.random() * 3) + 1;
+    steps += count;
+    var wh = (Math.random() * 2 + 1) * count;
+    energyMwh = Math.round((energyMwh + wh) * 10) / 10;
+    battery = Math.min(100, Math.round((battery + 0.01 * count) * 10) / 10);
+    devices = Math.min(7, 3 + Math.floor(energyMwh / 100));
+    updateDash();
+    if (steps % 15 === 0) addLog('Auto: ' + steps + ' total steps recorded · Battery ' + battery + '%');
+  }
+}, 2500);
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('navbar');
+  if (nav) nav.style.background = window.scrollY > 60 ? 'rgba(5,13,26,0.98)' : 'rgba(5,13,26,0.85)';
+});
+
+
+// ── SALES: PRICING CARDS TOGGLE ──
+function toggleCard(card) {
+  var cards = document.querySelectorAll('.pricing-card');
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].classList.remove('active');
+  }
+  card.classList.add('active');
+}
+
+// ── SALES: CALCULATOR LOGIC ──
+var TILE_PRICE_BASE = 600;      // ₹ per tile
+var TILES_PER_SQM = 11;        // 30x30cm tiles per m²
+var CONTROLLER_BASE = 400;
+var BATTERY_PER_TILE = 24;     // ₹ wiring+battery per tile
+var INSTALL_PER_TILE = 40;     // ₹ frame+installation per tile
+var ENERGY_PER_TILE_WH = 0.05; // Wh per tile per hour at avg footfall
+
+function getTilePrice(n) {
+  if (n >= 500) return 525;
+  if (n >= 200) return 550;
+  if (n >= 50)  return 575;
+  return 600;
+}
+function getControllerCost(n) {
+  if (n >= 200) return 5000;
+  if (n >= 50)  return 1500;
+  return 400;
+}
+
+function formatINR(n) {
+  if (n >= 100000) return '₹' + (n/100000).toFixed(2) + 'L';
+  if (n >= 1000)   return '₹' + (n/1000).toFixed(1) + 'K';
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+
+function calcUpdate() {
+  var tiles = parseInt(document.getElementById('calcTiles').value) || 1;
+  if (tiles < 1) tiles = 1;
+
+  var tilePrice   = getTilePrice(tiles);
+  var tilesCost   = tilePrice * tiles;
+  var ctrlCost    = getControllerCost(tiles);
+  var batteryCost = Math.round(BATTERY_PER_TILE * tiles);
+  var installCost = Math.round(INSTALL_PER_TILE * tiles + 500);
+  var baseTotal   = tilesCost + ctrlCost + batteryCost + installCost;
+  var totalLow    = Math.round(baseTotal * 0.97);
+  var totalHigh   = Math.round(baseTotal * 1.08);
+  var areaM2      = (tiles / TILES_PER_SQM).toFixed(1);
+  var energyWh    = (tiles * ENERGY_PER_TILE_WH).toFixed(1);
+
+  var el = function(id) { return document.getElementById(id); };
+  if (el('crTiles'))      el('crTiles').textContent      = formatINR(tilesCost) + ' (@ ' + formatINR(tilePrice) + '/tile)';
+  if (el('crController')) el('crController').textContent = formatINR(ctrlCost);
+  if (el('crBattery'))    el('crBattery').textContent    = formatINR(batteryCost);
+  if (el('crInstall'))    el('crInstall').textContent    = formatINR(installCost);
+  if (el('crEnergy'))     el('crEnergy').textContent     = energyWh + ' Wh/hr est.';
+  if (el('crArea'))       el('crArea').textContent       = areaM2 + ' m² (' + tiles + ' tiles)';
+  if (el('crTotal'))      el('crTotal').textContent      = formatINR(totalLow) + ' – ' + formatINR(totalHigh);
+  if (el('crRange'))      el('crRange').textContent      = 'Estimate for ' + tiles + ' tile' + (tiles > 1 ? 's' : '') + ' across ' + areaM2 + ' m²';
+
+  // sync area field
+  var areaEl = document.getElementById('calcArea');
+  if (areaEl && document.activeElement !== areaEl) {
+    areaEl.value = areaM2;
+    var aSlider = document.getElementById('areaSlider');
+    if (aSlider) aSlider.value = Math.min(500, parseFloat(areaM2));
+  }
+  var tSlider = document.getElementById('tilesSlider');
+  if (tSlider && document.activeElement !== tSlider) {
+    tSlider.value = Math.min(5000, tiles);
+  }
+}
+
+function syncFromArea() {
+  var area = parseFloat(document.getElementById('calcArea').value) || 1;
+  var tiles = Math.max(1, Math.round(area * TILES_PER_SQM));
+  document.getElementById('calcTiles').value = tiles;
+  document.getElementById('areaSlider').value = Math.min(500, area);
+  calcUpdate();
+}
+function syncSliderArea() {
+  document.getElementById('calcArea').value = document.getElementById('areaSlider').value;
+  syncFromArea();
+}
+function syncFromTiles() {
+  calcUpdate();
+}
+function syncSliderTiles() {
+  document.getElementById('calcTiles').value = document.getElementById('tilesSlider').value;
+  calcUpdate();
+}
+
+function requestQuote() {
+  var tiles = document.getElementById('calcTiles').value || '?';
+  var area = document.getElementById('calcArea').value || '?';
+  var total = document.getElementById('crTotal').textContent || '';
+  var contactSection = document.getElementById('contact');
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function() {
+      var msgBox = document.querySelector('.contact-form textarea');
+      if (msgBox) {
+        msgBox.value = 'Hi StepVolt team! I would like a custom quote for ' + tiles + ' tiles covering ' + area + ' m². Estimated cost shown on calculator: ' + total + '. Please get in touch!';
+        msgBox.focus();
+      }
+    }, 700);
+  }
+}
+
+// Run calculator on load
+calcUpdate();
+
+
+// ── FORM SUBMIT ──
+function submitForm(btn) {
+  btn.textContent = '✅ Message Sent! We\'ll be in touch soon.';
+  btn.style.background = 'linear-gradient(135deg, #00d4aa, #39ff6e)';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
